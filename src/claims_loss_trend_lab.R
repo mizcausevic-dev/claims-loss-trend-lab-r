@@ -225,7 +225,7 @@ overview_content <- function(result) {
     sprintf("<div class=\"kpi\"><div class=\"v bad\">%s</div><div class=\"lbl\">Escalated Programs</div><div class=\"h\">Programs with red reserve or reopen pressure.</div></div>", result$escalated_programs),
     "</div></section>",
     "<section class=\"section\"><div class=\"sh\"><h2>Program trend matrix</h2><div class=\"note\">Loss ratio, reserve gap, reopen rate</div></div>",
-    "<div class=\"tablewrap\"><table><thead><tr><th>Program</th><th>Claims</th><th>Loss Ratio</th><th>Reserve Gap</th><th>Reopen Rate</th><th>Status</th></tr></thead><tbody>",
+    "<div class=\"tablewrap\" tabindex=\"0\" role=\"region\" aria-label=\"Program trend matrix\"><table><thead><tr><th>Program</th><th>Claims</th><th>Loss Ratio</th><th>Reserve Gap</th><th>Reopen Rate</th><th>Status</th></tr></thead><tbody>",
     row_html(result$lane_results),
     "</tbody></table></div></section>",
     "<section class=\"section\"><div class=\"sh\"><h2>Programs to review first</h2><div class=\"note\">Buyer-readable remediation sequence</div></div><div class=\"cards\">",
@@ -239,7 +239,7 @@ loss_lane_content <- function(result) {
   paste0(
     "<div class=\"topbar\"><div class=\"left\">claims loss trend lab · loss lane</div><div class=\"right\"><div>Insurance / InsurTech</div><div>program review board</div></div></div>",
     "<section class=\"hero\"><h1>Program-by-program loss development stays visible.</h1><p>The loss lane keeps claims count, loss ratio change, reserve gap, and appeals backlog on one route so operator teams can triage deteriorating books before quarter close.</p></section>",
-    "<section class=\"section\"><div class=\"tablewrap\"><table><thead><tr><th>Program</th><th>Trend Delta</th><th>Appeals Backlog</th><th>Severity Pressure</th><th>Status</th></tr></thead><tbody>",
+    "<section class=\"section\"><div class=\"tablewrap\" tabindex=\"0\" role=\"region\" aria-label=\"Loss trend by program\"><table><thead><tr><th>Program</th><th>Trend Delta</th><th>Appeals Backlog</th><th>Severity Pressure</th><th>Status</th></tr></thead><tbody>",
     paste(apply(result$lane_results, 1, function(row) {
       sprintf("<tr><td><b>%s</b><br><span class=\"section-note\">%s</span></td><td>%s pts</td><td>%s</td><td>%s</td><td>%s</td></tr>",
               html_escape(row[["program"]]),
@@ -284,7 +284,7 @@ reserve_posture_content <- function(result) {
   paste0(
     "<div class=\"topbar\"><div class=\"left\">claims loss trend lab · reserve posture</div><div class=\"right\"><div>reserve committee packet</div></div></div>",
     "<section class=\"hero\"><h1>Reserve adequacy and reopen pressure stay auditable.</h1><p>The reserve posture route shows which books need immediate reserve review and where evidence routing should tighten before quarter-close reporting.</p></section>",
-    "<section class=\"section\"><div class=\"tablewrap\"><table><thead><tr><th>Program</th><th>Reserve Gap</th><th>Recommendation</th></tr></thead><tbody>", rows, "</tbody></table></div></section>",
+    "<section class=\"section\"><div class=\"tablewrap\" tabindex=\"0\" role=\"region\" aria-label=\"Reserve gap by program\"><table><thead><tr><th>Program</th><th>Reserve Gap</th><th>Recommendation</th></tr></thead><tbody>", rows, "</tbody></table></div></section>",
     site_footer("reserve posture · quarter-close evidence")
   )
 }

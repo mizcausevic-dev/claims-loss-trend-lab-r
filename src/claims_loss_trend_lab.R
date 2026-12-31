@@ -88,12 +88,12 @@ build_dashboard <- function() {
 base_css <- function() {
   paste0(
     ":root{--bg:#070a0f;--panel:#0b1220;--line:rgba(120,255,170,.18);--line2:rgba(120,255,170,.10);",
-    "--text:#e9f3ff;--muted:rgba(233,243,255,.72);--muted2:rgba(233,243,255,.55);--bert:#37ff8b;--bert2:#19c7ff;",
+    "--text:#e9f3ff;--muted:rgba(233,243,255,.72);--muted2:rgba(233,243,255,.68);--bert:#37ff8b;--bert2:#19c7ff;",
     "--warn:#ffcc66;--bad:#ff5c7a;--plum:#b88cff;--shadow:0 18px 60px rgba(0,0,0,.55);",
     "--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Courier New',monospace;",
     "--sans:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}",
-    "*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:var(--sans);color:var(--text);",
-    "background:radial-gradient(1200px 600px at 20% -10%, rgba(55,255,139,.18), transparent 60%),",
+    "*{box-sizing:border-box}html{background-color:var(--bg)}html,body{height:100%}body{background-color:var(--bg);margin:0;font-family:var(--sans);color:var(--text);",
+    "background-image:radial-gradient(1200px 600px at 20% -10%, rgba(55,255,139,.18), transparent 60%),",
     "radial-gradient(900px 520px at 90% 0%, rgba(25,199,255,.16), transparent 55%),",
     "radial-gradient(1000px 600px at 50% 110%, rgba(55,255,139,.10), transparent 60%),",
     "linear-gradient(180deg,#05070c 0%,#070a0f 35%,#05070c 100%)}",
@@ -129,7 +129,8 @@ base_css <- function() {
     ".quote{margin-top:34px;border:1px solid rgba(55,255,139,.22);background:radial-gradient(700px 200px at 0% 0%, rgba(55,255,139,.10), transparent 60%),linear-gradient(180deg, rgba(11,18,32,.92), rgba(8,14,26,.88));border-radius:18px;padding:24px 26px}",
     ".quote .lbl{font-family:var(--mono);font-size:11px;color:var(--bert);letter-spacing:.22em;text-transform:uppercase}.quote .q{margin-top:12px;font-size:32px;line-height:1.25;font-weight:600;max-width:1000px}",
     "footer{margin-top:30px;padding-top:14px;border-top:1px dashed var(--line2);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--muted2);letter-spacing:.08em}",
-    "a{color:var(--bert2);text-decoration:none}"
+    "a{color:var(--bert2);text-decoration:none}a.pill:hover,footer a:hover{text-decoration:underline}",
+    ".sample-note{border:1px solid var(--warn);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.45;color:var(--text);margin:0 0 18px}.tablewrap{overflow-x:auto}.chiprow{margin-top:8px}"
   )
 }
 
@@ -142,9 +143,9 @@ site_footer <- function(context = "claims loss proof surface") {
   paste0(
     "<footer>",
     "<div>", html_escape(context), "</div>",
-    "<div><a href=\"https://loss.kineticgain.com/\">loss.kineticgain.com</a></div>",
+    "<div><a href=\"/\">Overview</a> · <a href=\"/docs/\">Docs</a> · <a href=\"/verification/\">Verification</a></div>",
     "<div><a href=\"https://portfolio.kineticgain.com/\">Portfolio</a> · <a href=\"https://suite.kineticgain.com/\">Suite</a> · <a href=\"https://github.com/mizcausevic-dev/claims-loss-trend-lab-r\">Repo</a></div>",
-    "<div><a href=\"https://www.linkedin.com/in/mirzacausevic/\">LinkedIn</a> · <a href=\"https://kineticgain.com/\">Kinetic Gain</a></div>",
+    "<div><a href=\"https://www.linkedin.com/in/mirzacausevic/\">LinkedIn</a> · <a href=\"https://kineticgain.com/\">Kinetic Gain</a> · <a href=\"https://kineticgain.com/contact/\">Contact us</a></div>",
     "</footer>"
   )
 }
@@ -177,7 +178,9 @@ html_page <- function(title, description, content, canonical) {
     "<meta property=\"og:type\" content=\"website\">",
     "<meta property=\"og:url\" content=\"", canonical, "\">",
     "<link rel=\"canonical\" href=\"", canonical, "\">",
+    "<link rel=\"icon\" href=\"data:,\">",
     "<style>", base_css(), "</style></head><body><div class=\"grid-bg\"></div><div class=\"wrap\">",
+    "<p class=\"sample-note\"><b>Synthetic sample data.</b> Programs, claim counts, ratios and dollar figures are illustrative. They describe no real insurer or claim.</p>",
     content,
     "</div></body></html>"
   )
@@ -208,7 +211,7 @@ overview_content <- function(result) {
     "<div class=\"chiprow\"><span class=\"meta-chip\">R trend analysis</span><span class=\"meta-chip\">claims reserves</span><span class=\"meta-chip\">insurance operations</span><span class=\"meta-chip\">actuarial proof</span></div>",
     "<h1>Claims loss trend lab for reserve drift, severity pressure, and reopen posture.</h1>",
     "<p>A base-R operator surface for Insurance / InsurTech teams: quantify loss-ratio change, reserve adequacy, reopen pressure, and appeals friction in one buyer-readable proof set.</p>",
-    "<div class=\"chiprow\"><span class=\"pill\">Route: /loss-lane/</span><span class=\"pill\">Route: /trend-matrix/</span><span class=\"pill\">Route: /reserve-posture/</span></div>",
+    "<div class=\"chiprow\"><a class=\"pill\" href=\"/loss-lane/\">Route: /loss-lane/</a><a class=\"pill\" href=\"/trend-matrix/\">Route: /trend-matrix/</a><a class=\"pill\" href=\"/reserve-posture/\">Route: /reserve-posture/</a></div>",
     "</section><aside class=\"side\">",
     sprintf("<div class=\"mini\"><div class=\"lbl\">Average loss ratio</div><h3>%s%%</h3><p>Current-quarter blended loss ratio across the modeled claim programs.</p></div>", result$avg_loss_ratio_pct),
     sprintf("<div class=\"mini\"><div class=\"lbl\">Reserve gap</div><h3>$%sM</h3><p>Difference between expected ultimate loss and current booked reserve.</p></div>", result$reserve_gap_m),
@@ -222,23 +225,12 @@ overview_content <- function(result) {
     sprintf("<div class=\"kpi\"><div class=\"v bad\">%s</div><div class=\"lbl\">Escalated Programs</div><div class=\"h\">Programs with red reserve or reopen pressure.</div></div>", result$escalated_programs),
     "</div></section>",
     "<section class=\"section\"><div class=\"sh\"><h2>Program trend matrix</h2><div class=\"note\">Loss ratio, reserve gap, reopen rate</div></div>",
-    "<div class=\"tablewrap\"><table><thead><tr><th>Program</th><th>Claims</th><th>Loss Ratio</th><th>Reserve Gap</th><th>Reopen Rate</th><th>Status</th></tr></thead><tbody>",
+    "<div class=\"tablewrap\" tabindex=\"0\" role=\"region\" aria-label=\"Program trend matrix\"><table><thead><tr><th>Program</th><th>Claims</th><th>Loss Ratio</th><th>Reserve Gap</th><th>Reopen Rate</th><th>Status</th></tr></thead><tbody>",
     row_html(result$lane_results),
     "</tbody></table></div></section>",
     "<section class=\"section\"><div class=\"sh\"><h2>Programs to review first</h2><div class=\"note\">Buyer-readable remediation sequence</div></div><div class=\"cards\">",
     cards,
     "</div></section>",
-    "<section class=\"section\"><div class=\"sh\"><h2>Product depth</h2><div class=\"note\">SaaS value architecture and GTM posture</div></div><div class=\"cards\">",
-    "<div class=\"card\"><div class=\"eyebrow\">Executive buyer value</div><h3>Loss drift becomes a quarter-close decision.</h3><p>Claims, actuarial, finance, and insurance operations leaders can see where reserve gaps, reopen pressure, severity movement, and appeals friction are already creating quarter-close risk.</p></div>",
-    "<div class=\"card\"><div class=\"eyebrow\">Technical proof</div><h3>One R analysis path feeds every route.</h3><p>The same base-R functions produce the loss lane, trend matrix, reserve posture, sitemap, README assets, and smoke checks. That keeps the public proof reproducible instead of manually assembled.</p></div>",
-    "<div class=\"card\"><div class=\"eyebrow\">Commercial motion</div><h3>From lab to carrier evidence packet.</h3><p>This can ladder into carrier packet templates, reserve review decks, adverse-development diagnostics, MGA review workflows, and embedded evidence-routing work for insurance teams.</p></div>",
-    "</div></section>",
-    "<section class=\"section\"><div class=\"sh\"><h2>What these repos have in common</h2><div class=\"note\">Kinetic Gain operating pattern</div></div><div class=\"cards\">",
-    "<div class=\"card\"><div class=\"eyebrow\">Risk</div><h3>Make drift explicit.</h3><p>Each repo turns a fuzzy operating problem into a named risk surface with score, status, owner-readable context, and next-action language.</p></div>",
-    "<div class=\"card\"><div class=\"eyebrow\">Proof</div><h3>Keep evidence attached.</h3><p>The product story, synthetic data contract, generated routes, sitemap, screenshots, and validation path ship together so the claim can be inspected.</p></div>",
-    "<div class=\"card\"><div class=\"eyebrow\">Action</div><h3>Route the next move.</h3><p>The output is not another generic dashboard. It is an operator-usable control plane for what to recover, escalate, package, or simplify next.</p></div>",
-    "</div></section>",
-    "<div class=\"quote\"><div class=\"lbl\">Why this matters</div><div class=\"q\">A claims trend lab is monetizable when the same R model supports reserve reviews, carrier evidence packets, and consulting-grade quarter-close briefings.</div></div>",
     site_footer("discipline · insurance trend analysis")
   )
 }
@@ -247,7 +239,7 @@ loss_lane_content <- function(result) {
   paste0(
     "<div class=\"topbar\"><div class=\"left\">claims loss trend lab · loss lane</div><div class=\"right\"><div>Insurance / InsurTech</div><div>program review board</div></div></div>",
     "<section class=\"hero\"><h1>Program-by-program loss development stays visible.</h1><p>The loss lane keeps claims count, loss ratio change, reserve gap, and appeals backlog on one route so operator teams can triage deteriorating books before quarter close.</p></section>",
-    "<section class=\"section\"><div class=\"tablewrap\"><table><thead><tr><th>Program</th><th>Trend Delta</th><th>Appeals Backlog</th><th>Severity Pressure</th><th>Status</th></tr></thead><tbody>",
+    "<section class=\"section\"><div class=\"tablewrap\" tabindex=\"0\" role=\"region\" aria-label=\"Loss trend by program\"><table><thead><tr><th>Program</th><th>Trend Delta</th><th>Appeals Backlog</th><th>Severity Pressure</th><th>Status</th></tr></thead><tbody>",
     paste(apply(result$lane_results, 1, function(row) {
       sprintf("<tr><td><b>%s</b><br><span class=\"section-note\">%s</span></td><td>%s pts</td><td>%s</td><td>%s</td><td>%s</td></tr>",
               html_escape(row[["program"]]),
@@ -292,7 +284,7 @@ reserve_posture_content <- function(result) {
   paste0(
     "<div class=\"topbar\"><div class=\"left\">claims loss trend lab · reserve posture</div><div class=\"right\"><div>reserve committee packet</div></div></div>",
     "<section class=\"hero\"><h1>Reserve adequacy and reopen pressure stay auditable.</h1><p>The reserve posture route shows which books need immediate reserve review and where evidence routing should tighten before quarter-close reporting.</p></section>",
-    "<section class=\"section\"><div class=\"tablewrap\"><table><thead><tr><th>Program</th><th>Reserve Gap</th><th>Recommendation</th></tr></thead><tbody>", rows, "</tbody></table></div></section>",
+    "<section class=\"section\"><div class=\"tablewrap\" tabindex=\"0\" role=\"region\" aria-label=\"Reserve gap by program\"><table><thead><tr><th>Program</th><th>Reserve Gap</th><th>Recommendation</th></tr></thead><tbody>", rows, "</tbody></table></div></section>",
     site_footer("reserve posture · quarter-close evidence")
   )
 }
@@ -304,7 +296,6 @@ verification_content <- function(result) {
     "<section class=\"section\"><div class=\"cards\">",
     "<div class=\"card\"><div class=\"eyebrow\">Validation</div><h3>R runtime</h3><p>Validated with Rscript demo, tests, site generation, and smoke checks.</p></div>",
     "<div class=\"card\"><div class=\"eyebrow\">Routes</div><h3>Static proof surface</h3><p>/ · /loss-lane/ · /trend-matrix/ · /reserve-posture/ · /verification/ · /docs/</p></div>",
-    "<div class=\"card\"><div class=\"eyebrow\">Commercial path</div><h3>Templates and consulting</h3><p>Paid templates now, with embedded reserve reviews and evidence routing by engagement.</p></div>",
     "</div></section>",
     site_footer("verification · generated proof")
   )
@@ -313,12 +304,7 @@ verification_content <- function(result) {
 docs_content <- function() {
   paste0(
     "<div class=\"topbar\"><div class=\"left\">claims loss trend lab · docs</div><div class=\"right\"><div>kinetic gain embedded</div></div></div>",
-    "<section class=\"hero\"><h1>Insurance trend proof for reserve and evidence operations.</h1><p>This repo sits in the Language Atlas and Industry Atlas at once: real R, Insurance / InsurTech framing, and a monetizable path into reserve review templates, quarterly loss packets, and embedded evidence routing work.</p></section>",
-    "<section class=\"section\"><div class=\"cards\">",
-    "<div class=\"card\"><div class=\"eyebrow\">Tier 1</div><h3>Public proof</h3><p>Open-source dashboard route and claims trend model with buyer-readable outputs.</p></div>",
-    "<div class=\"card\"><div class=\"eyebrow\">Tier 2</div><h3>Paid templates now</h3><p>Carrier packet templates, loss-trend decks, and reserve review starter kits.</p></div>",
-    "<div class=\"card\"><div class=\"eyebrow\">Tier 4</div><h3>Embedded by engagement</h3><p>Kinetic Gain can adapt the trend lab for a carrier, MGA, or broker operations team.</p></div>",
-    "</div></section>",
+    "<section class=\"hero\"><h1>Insurance trend proof for reserve and evidence operations.</h1><p>Real R code, an Insurance / InsurTech framing, and synthetic sample data. The routes show how loss ratio, reserve gap and reopen rate can be reviewed by program.</p></section>",
     site_footer("docs · insurance evidence operations")
   )
 }
@@ -346,8 +332,8 @@ write_site <- function(result = build_dashboard()) {
     html_page("Loss lane · Claims loss trend lab", "Program-by-program claims loss development and triage.", loss_lane_content(result), paste0(base, "/loss-lane/")),
     html_page("Trend matrix · Claims loss trend lab", "Trend deltas and program recommendations.", trend_matrix_content(result), paste0(base, "/trend-matrix/")),
     html_page("Reserve posture · Claims loss trend lab", "Reserve adequacy and reopen posture routing.", reserve_posture_content(result), paste0(base, "/reserve-posture/")),
-    html_page("Verification · Claims loss trend lab", "Validation and commercial path for the R trend surface.", verification_content(result), paste0(base, "/verification/")),
-    html_page("Docs · Claims loss trend lab", "Insurance / InsurTech documentation and monetization path.", docs_content(), paste0(base, "/docs/"))
+    html_page("Verification · Claims loss trend lab", "Validation notes for the R trend surface.", verification_content(result), paste0(base, "/verification/")),
+    html_page("Docs · Claims loss trend lab", "Insurance / InsurTech documentation for the R trend lab.", docs_content(), paste0(base, "/docs/"))
   ), page_paths)
 
   for (relative in names(pages)) {
@@ -373,5 +359,10 @@ write_site <- function(result = build_dashboard()) {
     "\n</urlset>\n"
   )
   write_file("site/sitemap.xml", sitemap)
+  write_file("site/404.html", html_page(
+    "Page not found · Claims loss trend lab", "This page does not exist.",
+    paste0("<section class=\"hero\"><h1>Page not found.</h1><p><a href=\"/\">Back to the claims loss trend lab</a></p></section>", site_footer("page not found")),
+    paste0(base, "/404.html")
+  ))
   invisible(normalizePath("site", winslash = "/", mustWork = FALSE))
 }
